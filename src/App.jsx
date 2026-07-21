@@ -1,6 +1,6 @@
 import React, { useActionState, useEffect, useState } from 'react'
 import "./App.css"
-
+import Card from './components/Card';
 
 function App() {
 
@@ -35,19 +35,11 @@ return(
     />
   </div>
   <div className='container'>
-      {filteredPokemon.map((poke) => {
-  const id = poke.url.split("/")[6];
-
-  return (
-    <div key={id} className='card'>
-      <h3>{poke.name}</h3>
-      <img
-        src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`}
-        alt={poke.name}
-      />
-    </div>
-  );
-})}
+      {filteredPokemon.map((poke) => (
+        <Card
+        key={poke.name}
+        poke={poke}/>  
+))}
   </div>
   </>
 );
