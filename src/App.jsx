@@ -35,11 +35,16 @@ return(
     />
   </div>
   <div className='container'>
-      {filteredPokemon.map((poke) => (
+    {filteredPokemon.length > 0 ? (
+        filteredPokemon.map((poke) => (
         <Card
         key={poke.name}
         poke={poke}/>  
-))}
+))) : (
+  <div>
+  <h2>NOT FOUND!</h2>
+  </div>
+)}
   </div>
   </>
 );
